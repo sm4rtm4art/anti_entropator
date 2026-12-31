@@ -32,9 +32,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Parquet 58.4.1 requires `thrift` 0.23, so the lockfile moves from `thrift`
   0.17.0 to 0.23.0. This resolves `RUSTSEC-2026-0435`, and its ignore is
   deleted from `.cargo/audit.toml`.
+- Updated `serde_json` to 1.0.157, `url` to 2.5.9, and transitive `quinn-udp`
+  to 0.5.16 (`Cargo.lock` only) to resolve `RUSTSEC-2026-0538`,
+  `RUSTSEC-2026-0592`, `RUSTSEC-2026-0649`, `RUSTSEC-2026-0650`, and
+  `RUSTSEC-2026-0659`.
 
 ### Changed
 
+- Pre-commit hook: the check for staged Markdown files no longer pipes into
+  `grep -q`, which newer ShellCheck versions report as `SC2337`.
 - Compose: the Lakekeeper image moves from `v0.13.6` to `v0.15.0` and the
   RustFS image from `1.0.0` to `1.0.4`. On an existing stack, run
   `docker compose pull` and `docker compose up -d`; the `lakekeeper-migrate`
