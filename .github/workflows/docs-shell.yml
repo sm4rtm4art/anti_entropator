@@ -47,13 +47,13 @@ jobs:
       # Empty `globs` overrides the action default so file set comes only from
       # `.config/lint/markdownlint-cli2.yaml` `globs:`.
       - name: Run markdownlint-cli2
-        uses: DavidAnson/markdownlint-cli2-action@696eb3f2509270d7b882d2aa68347bc676e7af34 # v25.0.0
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
         with:
           config: .config/lint/markdownlint-cli2.yaml
           globs: ""
 
       - name: Install typos, shellcheck, shfmt
-        uses: taiki-e/install-action@1919c4a95903d2c33e4a221102edca87309fc14b # v2.89.0
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: typos,shellcheck,shfmt
 
